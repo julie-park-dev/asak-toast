@@ -44,8 +44,13 @@ const BLOCKED = [
   '시발', '씨발', '씨빨', '시빨', '씨바', '시바새', '쌍년', '썅', '병신', '븅신', '빙신', '좆', '존나', '졸라', '개새', '새끼', '쌔끼', '색히',
   '지랄', '염병', '닥쳐', '꺼져', '미친놈', '미친년', '애미', '애비', '느금', '니미', '엠창', '창녀', '걸레', '보지', '자지', '섹스', '년놈',
   '장애인', '한남', '김치녀', '틀딱', '일베', '운영자', '관리자',
-  'fuck', 'fck', 'shit', 'bitch', 'cunt', 'dick', 'pussy', 'nigg', 'fag', 'slut', 'whore', 'sex', 'porn', 'admin',
+  'fuck', 'fck', 'shit', 'bitch', 'biatch', 'cunt', 'dick', 'pussy', 'nigg', 'fag', 'slut', 'whore', 'sex', 'porn', 'admin',
+  'asshole', 'arsehole', 'dumbass', 'jackass', 'bastard', 'bollock', 'twat', 'wanker', 'jizz', 'dildo', 'penis', 'vagina', 'blowjob', 'rapist',
+  'retard', 'tranny', 'chink', 'wetback', 'beaner', 'raghead', 'towelhead', 'hitler',
 ] as const
+
+/** Refused only as the whole name: these also sit inside ordinary words (Grape, Spicy, Cucumber, Nazir). */
+const BLOCKED_ALONE = ['ass', 'arse', 'cock', 'cum', 'tit', 'tits', 'boob', 'boobs', 'rape', 'spic', 'coon', 'negro', 'paki', 'jap', 'homo', 'hoe', 'fuk', 'wank', 'dyke', 'gook', 'kike', 'nazi'] as const
 
 const ALLOWED = /^[가-힣A-Za-z0-9]+$/
 const GUEST = /^손님#\d{4}$/
@@ -66,7 +71,7 @@ export function checkNickname(raw: string): NicknameCheck {
 
 export function hasBlockedWord(s: string): boolean {
   const flat = s.toLowerCase().replace(/[\s\d_.\-]/g, '')
-  return BLOCKED.some((w) => flat.includes(w))
+  return BLOCKED.some((w) => flat.includes(w)) || BLOCKED_ALONE.some((w) => flat === w)
 }
 
 /** "손님#1234" for an empty nickname (`rnd` is 0..1). */

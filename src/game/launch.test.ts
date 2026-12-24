@@ -32,7 +32,8 @@ describe('game name', () => {
 
 describe('link previews', () => {
   it('page title = name | short description; index.html uses it for the tab, og and twitter', () => {
-    for (const m of Object.values(META)) expect(m.pageTitle).toBe(`${m.name} | ${m.description}`)
+    expect(META.ko.pageTitle).toBe(`${META.ko.name} | ${META.ko.description}`)
+    expect(META.en.pageTitle).toBe(`${META.en.name} | 3D Toast Shop Game`)
     const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
     expect(html).toContain('<title>%PAGE_TITLE%</title>')
     expect(html).toContain('property="og:title" content="%PAGE_TITLE%"')
@@ -124,6 +125,10 @@ describe('nicknames', () => {
   it('swear words are refused, also with digits or capitals in between', () => {
     for (const n of ['시발맛집', '씨1발', 'FuckToast', 'f0uck', '병신', 'ADMIN']) expect(checkNickname(n).ok, n).toBe(false)
     expect(hasBlockedWord('ShiT')).toBe(true)
+    for (const n of ['Asshole1', 'BASTARD', 'reTard', 'Twat99', 'Nigga', 'faggot', 'Chink', 'Ki1ke', 'Nazi', 'ass', 'Cock7', 'spic', 'Rape'])
+      expect(checkNickname(n), n).toEqual({ ok: false, error: 'nicknameBlocked' })
+    // short words that also sit inside ordinary ones only count on their own
+    for (const n of ['Spicy', 'Grape', 'Cucumber', 'Peacock', 'Classic', 'Raccoon', 'Japan', 'Title', 'Button', 'Fukuoka', 'Nazir', 'Swank']) expect(checkNickname(n).ok, n).toBe(true)
     for (const n of ['토스트왕', '아삭아삭', 'Cherry', '계란장인', '시바견']) expect(checkNickname(n).ok, n).toBe(true)
   })
 

@@ -31,9 +31,9 @@ const T = {
     ranked: /위예요/, offline: /랭킹을 불러오지 못했어요/, empty: /기록이 없어요/, again: '다시 하기',
   },
   en: {
-    title: 'Asak Toast | 3D Toast Shop Game', name: 'Asak Toast', best: 'My best', ranking: 'Ranking', board: 'Global ranking', close: 'Close', start: 'Start',
-    guide: 'Guide', pack: 'Pack', serve: 'Serve', waste: ['Trashed: 3', '-6 pts'], newBest: 'personal best', blocked: "can't use", send: 'Submit',
-    ranked: /You are #\d+ now!/, offline: /Couldn't load the ranking/, empty: /No records yet/, again: 'Try again',
+    title: 'Asak Toast | 3D Toast Shop Game', name: 'Asak Toast', best: 'My best', ranking: 'Leaderboard', board: 'Leaderboard', close: 'Close', start: 'Start',
+    guide: 'Guide', pack: 'Wrap', serve: 'Serve', waste: ['Trashed: 3', '-6 pts'], newBest: 'personal best', blocked: "can't use", send: 'Submit',
+    ranked: /You're #\d+!/, offline: /Couldn't load the leaderboard/, empty: /No records yet/, again: 'Try again',
   },
 }[LANG]
 
@@ -90,6 +90,8 @@ try {
   await send('Emulation.setTouchEmulationEnabled', { enabled: DEVICE.mobile, maxTouchPoints: DEVICE.mobile ? 5 : 1 })
   await send('Page.navigate', { url: URL_BASE + '?dev&lang=' + LANG })
   await sleep(7000)
+  // the frames show what players see: the dev speed buttons float on their own layer, so hiding them moves nothing
+  await ev(`document.head.insertAdjacentHTML('beforeend', '<style>.dev-panel { display: none !important }</style>')`)
 
   // ---------------------------------------------------------------- helpers
   const labels = []
@@ -536,7 +538,7 @@ try {
   expect((await ev(`document.querySelector('.rank-entry .rank-status').innerText`)).includes(T.blocked), 'swear word refused before sending')
   await ev(`(() => { const i = document.querySelector('.rank-entry input'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, ''); i.dispatchEvent(new Event('input', { bubbles: true })) })()`)
   await tap(await center('.rank-entry input'))
-  await send('Input.insertText', { text: MODE === 'mobile' ? '토스트장인' : 'Griddle99' })
+  await send('Input.insertText', { text: MODE !== 'mobile' ? 'Griddle99' : LANG === 'en' ? 'ToastChef' : '토스트장인' })
   await snap('nickname typed', 2)
   await tap(await button(T.send))
   let entry = ''

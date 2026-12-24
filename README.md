@@ -155,3 +155,11 @@ The project rules given to Claude Code are in [`CLAUDE.md`](CLAUDE.md) (Korean).
 - **캐릭터:** 이 게임을 위해 만든 오리지널입니다(AI 생성 이미지를 직접 고르고 다듬음).
 
 규칙과 측정값은 [상세 문서](docs/details.ko.md)에 있습니다.
+
+---
+
+All rights reserved. The code, images, and characters may not be reused without permission.
+Third-party assets listed in CREDITS.md are excluded and remain under their own licenses.
+
+코드와 이미지, 캐릭터의 재사용은 허락하지 않습니다.
+CREDITS.md에 적힌 제3자 에셋은 제외하며, 각 에셋의 라이선스를 따릅니다.

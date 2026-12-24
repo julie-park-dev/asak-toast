@@ -40,7 +40,7 @@ export const META: Record<Lang, PageMeta> = {
   en: {
     name: 'Asak Toast',
     pageTitle: 'Asak Toast | 3D Toast Shop Game',
-    description: '3D Toast Shop Game',
+    description: 'Grill it, stack it in order, and serve five customers at a morning toast shop.',
     locale: 'en_US',
     url: `${GAME.siteUrl}/?lang=en`,
     image: `${GAME.siteUrl}/og-en.png`,

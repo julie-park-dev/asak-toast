@@ -1213,8 +1213,34 @@ button.big {
   grid-template-columns: repeat(var(--n, 9), minmax(max-content, 1fr));
 }
 
+:lang(en) .title-best span {
+  white-space: nowrap;
+}
+
+:lang(en) .title-best strong {
+  text-align: right;
+}
+
+/* the nickname box takes the whole row: its hint is long */
+:lang(en) .rank-form {
+  flex-wrap: wrap;
+}
+
+:lang(en) .rank-form > * {
+  flex: 1 1 100%;
+}
+
+:lang(en) .rank-form input::placeholder {
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+
 :lang(en) .gauge {
   width: 140px;
+}
+
+:lang(en) .gauge-extra {
+  letter-spacing: -0.2px;
 }
 
 :lang(en) .gauge-label {
@@ -1240,6 +1266,16 @@ button.big {
   :lang(en) .actions button {
     padding: 0 9px;
     font-size: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  :lang(en) .rank-form input {
+    padding: 0 8px;
+  }
+
+  :lang(en) .rank-form input::placeholder {
+    font-size: 11.5px;
   }
 }
 
