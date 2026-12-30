@@ -7,7 +7,7 @@ export type ViewId = 'top' | 'counter' | 'board'
 /** In the order the button goes through them. Names: `views` in src/i18n. */
 export const VIEWS: readonly ViewId[] = ['top', 'counter', 'board']
 
-export const VIEW_KEY = 'toast-griddle_view'
+export const VIEW_KEY = 'sando-shift_view'
 /** Seconds a view change takes (input is blocked meanwhile). */
 export const VIEW_EASE = 0.5
 

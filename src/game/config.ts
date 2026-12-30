@@ -9,5 +9,5 @@ export const GAME = {
   siteUrl: 'https://sando-shift.pages.dev',
   themeColor: '#f6ead3',
   /** localStorage key prefix used by every saved setting. */
-  storagePrefix: 'toast-griddle_',
+  storagePrefix: 'sando-shift_',
 } as const

@@ -48,7 +48,7 @@ function write(k: string, v: string) {
   }
 }
 
-/** `toast-griddle_best`: the player's best shift on this device. */
+/** `sando-shift_best`: the player's best shift on this device. */
 export const loadBest = () => parseBest(read('best'))
 
 /** Keep `rec` if it beats the saved best; true when it did. */

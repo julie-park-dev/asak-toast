@@ -1,5 +1,5 @@
 /**
- * Sound on/off (saved as `toast-griddle_sound`) and the AudioContext, which must be created or resumed
+ * Sound on/off (saved as `sando-shift_sound`) and the AudioContext, which must be created or resumed
  * inside a user gesture (iOS Safari): `unlockAudio()` runs synchronously in the 시작 button's handler.
  * The synth engine itself is a separate chunk loaded after that (no cost before the game starts).
  * Everything here is a no-op where Web Audio is missing.

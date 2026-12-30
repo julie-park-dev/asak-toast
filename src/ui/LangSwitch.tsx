@@ -3,7 +3,7 @@ import { lang } from '../i18n'
 import { LANGS } from '../i18n/meta'
 import { useT } from './useT'
 
-/** KO | EN — on the title screen and in the in-game settings (saved as toast-griddle_lang). */
+/** KO | EN — on the title screen and in the in-game settings (saved as sando-shift_lang). */
 export function LangSwitch() {
   const t = useT().settings
   const now = useSyncExternalStore(lang.subscribe, lang.get)

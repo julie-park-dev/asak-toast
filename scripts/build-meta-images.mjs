@@ -39,7 +39,7 @@ if (ogBase) {
     ['en', 'public/og-en.png'],
   ]) {
     if (ogOnly && ogOnly !== lang) continue
-    const raw = join(tmpdir(), `toast-griddle-og-raw-${lang}.png`)
+    const raw = join(tmpdir(), `sando-shift-og-raw-${lang}.png`)
     const url = new URL(`?dev&clean&lang=${lang}`, ogBase).href
     const out = execFileSync(process.execPath, ['--experimental-websocket', 'scripts/shot.mjs', url, raw, '1200', '630', readFileSync('scripts/og-scene.js', 'utf8')], {
       encoding: 'utf8',

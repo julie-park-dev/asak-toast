@@ -425,7 +425,7 @@ try {
     for (const [l, name] of [[other, other === 'en' ? 'Double Bacon' : '베이컨 더블'], [LANG, LANG === 'en' ? 'Double Bacon' : '베이컨 더블']]) {
       await tap(await center(`.settings-menu [lang="${l}"]`))
       expect((await ev(`document.querySelector('.ticket-name').innerText`)) === name, `switched to ${l}: ${name}`)
-      expect((await ev('document.documentElement.lang')) === l && (await ev(`localStorage.getItem('toast-griddle_lang')`)) === l, `${l}: page and saved choice`)
+      expect((await ev('document.documentElement.lang')) === l && (await ev(`localStorage.getItem('sando-shift_lang')`)) === l, `${l}: page and saved choice`)
       expect((await ev('location.search')).includes('lang=' + l), `${l}: the address follows`)
       expect(JSON.stringify(await state()) === JSON.stringify(wasSaved), `${l}: the game state did not change`)
     }
@@ -529,7 +529,7 @@ try {
   // ---------------------------------------------------------------- ranking entry
   expect(await ev(`!!document.querySelector('.rank-entry input')`), 'all orders ≥ 60: the nickname form is shown')
   expect((await ev(`document.querySelector('.best-chip')?.innerText ?? ''`)).includes(T.newBest), 'saved as my best')
-  const best = JSON.parse(await ev(`localStorage.getItem('toast-griddle_best')`))
+  const best = JSON.parse(await ev(`localStorage.getItem('sando-shift_best')`))
   expect(best && best.rankable && best.total > 0, 'best record in localStorage')
   await ev(`document.querySelector('.result').scrollTop = 1e6`)
   await tap(await center('.rank-entry input'))
