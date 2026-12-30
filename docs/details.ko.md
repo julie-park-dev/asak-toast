@@ -2,7 +2,7 @@
 
 규칙, 랭킹 API, 품질 결정, 측정값을 자세히 적은 문서예요. 요약은 [README](../README.md)에 있어요.
 
-**[▶ 데모 플레이](https://toast-griddle.pages.dev)** · 모바일·데스크톱 브라우저에서 바로 해요(설치 없음, 효과음 있음 · 🔊 버튼으로 끄기). **[English version](https://toast-griddle.pages.dev/?lang=en)**
+**[▶ 데모 플레이](https://sando-shift.pages.dev)** · 모바일·데스크톱 브라우저에서 바로 해요(설치 없음, 효과음 있음 · 🔊 버튼으로 끄기). **[English version](https://sando-shift.pages.dev/?lang=en)**
 
 철판에 굽고, 순서대로 쌓아서, 다섯 손님에게 내는 아침 토스트 가게 게임이에요.
 계란물은 몽글몽글할 때 문질러 네모로 잡고, 햄·베이컨은 탭해서 뒤집고, 3분 안에 주문 5개를 내면 전체 랭킹에 올라가요.

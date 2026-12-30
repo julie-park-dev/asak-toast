@@ -6,7 +6,7 @@ export const GAME = {
   /** Sent with every ranking entry; the ranking only lists entries of this version (1.1.0: faster cooking). */
   version: '1.1.0',
   /** Where the game is deployed (og:url, absolute og:image). Cloudflare Pages project address. */
-  siteUrl: 'https://toast-griddle.pages.dev',
+  siteUrl: 'https://sando-shift.pages.dev',
   themeColor: '#f6ead3',
   /** localStorage key prefix used by every saved setting. */
   storagePrefix: 'toast-griddle_',

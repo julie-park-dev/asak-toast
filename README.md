@@ -4,7 +4,7 @@
 
 A 3D toast shop game for the browser: grill, shape the egg, stack in order, and serve five customers in three minutes.
 
-**[▶ Play](https://toast-griddle.pages.dev/?lang=en)** on mobile or desktop. Nothing to install. [한국어 요약](#한국어-요약)
+**[▶ Play](https://sando-shift.pages.dev/?lang=en)** on mobile or desktop. Nothing to install. [한국어 요약](#한국어-요약)
 
 | One shift, played with real touch input | Cooking (Korean / English) |
 |---|---|
@@ -142,7 +142,7 @@ The project rules given to Claude Code are in [`CLAUDE.md`](CLAUDE.md) (Korean).
 
 ## 한국어 요약
 
-**아삭 토스트**는 브라우저에서 바로 하는 3D 토스트 가게 게임입니다. 철판에 굽고, 계란을 네모로 잡고, 순서대로 쌓아 3분 안에 손님 다섯 명에게 냅니다. **[▶ 플레이](https://toast-griddle.pages.dev/?lang=ko)**
+**아삭 토스트**는 브라우저에서 바로 하는 3D 토스트 가게 게임입니다. 철판에 굽고, 계란을 네모로 잡고, 순서대로 쌓아 3분 안에 손님 다섯 명에게 냅니다. **[▶ 플레이](https://sando-shift.pages.dev/?lang=ko)**
 
 - **구조:** 게임 규칙(`src/game`)을 React와 Three.js 없는 순수 TypeScript로 분리했습니다. 브라우저 없이 테스트하고, 랭킹 검증 코드를 서버와 같이 씁니다.
 - **해결한 문제**
